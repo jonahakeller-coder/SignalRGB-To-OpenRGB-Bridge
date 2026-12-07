@@ -813,10 +813,11 @@ export function DiscoveryService() {
 		// SICHERHEIT (Debug): Vorerst nur Grafikkarten (OpenRGB-Typ 2) durchreichen.
 		// Wooting und Mainboard steuert SignalRGB schon direkt; doppelte Ansteuerung,
 		// besonders ueber den SMBus des Mainboards, wollen wir vermeiden.
-		if (active && Number(deviceData.type) !== 2) {
-			dbg("applyController: " + String(deviceData.name) + " uebersprungen (Typ " + String(deviceData.type) + ", keine Grafikkarte).");
+		if (active && Number(deviceData.type) !== 2 && Number(deviceData.type) !== 5) {
+			dbg("applyController: " + String(deviceData.name) + " uebersprungen (Typ " + String(deviceData.type) + ").");
 			active = false;
 		}
+
 
 		const deviceId = deviceData.deviceId;
 		let controller = service.getController(deviceId);
